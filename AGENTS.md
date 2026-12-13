@@ -16,30 +16,30 @@ O site é **somente front-end e informativo**: apresenta a liga, conta sua hist�
 
 ## Conteúdo do site (high level)
 
-1. **Início (hero)**: quem é o NF em uma frase, com chamada para o processo seletivo e para as redes sociais.
-2. **Sobre / História**: como e quando a liga surgiu (2016), missão e o que os membros vivem ao longo do semestre.
-3. **Áreas**: as frentes de atuação da liga. As que aparecem nas publicações públicas são:
-   - Corporate Finance (Equity Research, M&A, Private Equity)
-   - Asset Management (gestão do *Prospecta FIM*, fundo multimercado fictício com Carta da Gestão mensal; equities, renda fixa, commodities & FX)
-   - Quant
-   > A divisão oficial de áreas ainda precisa ser confirmada com a diretoria antes de ir para o site.
-4. **Parceiros**: J.P. Morgan, Bradesco BBI, XP Inc, BNP Paribas, MMZR Family Office (lista a confirmar e manter atualizada).
-5. **Publicações** (opcional): Cartas da Gestão do Prospecta FIM e relatórios de research.
-6. **Processo seletivo**: como funciona, datas e link de inscrição.
-7. **Contato / Redes sociais**:
-   - LinkedIn: https://www.linkedin.com/company/nucleo-de-financas-insper/
-   - Instagram: https://www.instagram.com/nucleodefinancas/
-   - Linktree: https://linktr.ee/inspernucleodefinancas
+- **Primeira versão:** Início, Sobre (com linha do tempo), Áreas, Prospecta FIM (fundo fictício e arquivo das Cartas da Gestão), Parceiros, Processo Seletivo e Contato.
+- **Áreas:** Equity Research, M&A e Private Equity (Corporate Finance), Asset Management (Prospecta FIM) e Quant.
+- **Canais oficiais:** [LinkedIn](https://www.linkedin.com/company/nucleo-de-financas-insper/), [Instagram](https://www.instagram.com/nucleodefinancas/), [Linktree](https://linktr.ee/inspernucleodefinancas).
 
 ## Documentos do projeto
 
-- `AGENTS.md` (este arquivo): contexto e regras para agentes de IA.
-- `DESIGN.md` (a criar): identidade visual, tipografia, cores, componentes e referências de inspiração.
+| Arquivo | Para que serve |
+|---|---|
+| `AGENTS.md` | Contexto e regras para agentes (este arquivo). |
+| `utils/structure.md` | **Estrutura do site:** páginas, seções em ordem e conteúdo de cada uma. É a referência do que deve ser construído. |
+| `utils/sources.md` | **Fontes e inspiração de conteúdo:** tudo o que foi coletado do LinkedIn do NF (textos, áreas, cartas, eventos, parceiros, com links) e o benchmark de 16 sites de outras ligas. Toda informação factual do site precisa estar aqui. |
+| `DESIGN.md` (a criar) | Estilo visual: identidade, tipografia, cores, componentes. |
+
+## Regras de conteúdo
+
+- A **única fonte factual é o LinkedIn** do NF (a página e os posts sobre o NF), registrado em `utils/sources.md`. Se não está lá, não entra no site.
+- Em caso de conflito, **vale o "Sobre" do LinkedIn**. Por exemplo, Quant conta como área ativa.
+- A Parte B de `utils/sources.md` (outras ligas) serve só de inspiração de estrutura. Nunca copiar dados de outras entidades.
 
 ## Diretrizes para agentes
 
 - Todo o conteúdo do site é em **português (pt-BR)**. Termos de mercado consagrados (Equity Research, M&A, Asset Management) ficam em inglês.
-- **Nunca invente informações** sobre a liga (datas, números, nomes de membros, parceiros, resultados). Se faltar um dado, deixe um placeholder claro, como `[A CONFIRMAR]`.
+- **Nunca invente informações** sobre a liga (datas, números, nomes, parceiros, resultados). Se faltar um dado, a seção sai do site. Não use placeholder.
+- Toda menção ao Prospecta FIM deve deixar claro que é um fundo **fictício e educacional**, que não constitui recomendação de investimento.
 - Não coloque telefones ou e-mails pessoais de membros no código. Use apenas os canais oficiais da liga.
 - O tom deve ser profissional e sóbrio, próximo do mercado financeiro, sem perder a cara de organização estudantil.
 - O site é **mobile-first**, já que a maior parte do tráfego vem do Instagram e do LinkedIn.
