@@ -16,7 +16,7 @@ const FUND_FACTS = [
   { label: "Gestão", value: "Área de Asset Management" },
   { label: "Abordagem", value: "Macro, top-down" },
   { label: "Objetivo", value: "Superar o CDI" },
-  { label: "Mesas", value: "Equities · Fixed Income · Commodities & FX" },
+  { label: "Mesas", value: "Public Equities · Renda Fixa & FX · Commodities" },
   { label: "Comitê", value: "Semanal" },
 ];
 
@@ -52,12 +52,7 @@ export default function ProspectaPage() {
           <div className="max-w-[1360px] mx-auto px-6 md:px-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-end">
               <div className="lg:col-span-7">
-                <div className="inline-flex items-center gap-3 text-[11px] font-mono uppercase tracking-[0.18em] text-[#f5f4f0]/60">
-                  <span>Asset Management</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Fundo fictício e educacional</span>
-                </div>
-                <h1 className="mt-5 font-serif-editorial font-light text-[clamp(44px,6vw,82px)] leading-[1.02] tracking-[-0.02em]">
+                <h1 className="font-serif-editorial font-light text-[clamp(44px,6vw,82px)] leading-[1.02] tracking-[-0.02em]">
                   Prospecta FIM
                 </h1>
               </div>
@@ -89,10 +84,7 @@ export default function ProspectaPage() {
             <Reveal>
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
                 <div className="lg:col-span-4">
-                  <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#0a0a0b]/50">
-                    Ficha técnica
-                  </p>
-                  <h2 className="mt-4 font-serif-editorial font-light text-[38px] md:text-[48px] leading-[1.05] tracking-[-0.02em]">
+                  <h2 className="font-serif-editorial font-light text-[38px] md:text-[48px] leading-[1.05] tracking-[-0.02em]">
                     O fundo
                   </h2>
                   <p className="mt-4 text-[15px] leading-[1.65] text-[#0a0a0b]/68">
@@ -106,7 +98,7 @@ export default function ProspectaPage() {
                       key={fact.label}
                       className="border-l border-[#0a0a0b]/20 pl-5"
                     >
-                      <dt className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#0a0a0b]/45">
+                      <dt className="text-[11px] uppercase tracking-[0.16em] text-[#0a0a0b]/45">
                         {fact.label}
                       </dt>
                       <dd className="mt-2 font-serif-editorial text-[26px] leading-[1.18] tracking-[-0.01em] text-[#0a0a0b]">
@@ -128,10 +120,7 @@ export default function ProspectaPage() {
           <div className="max-w-[1360px] mx-auto px-6 md:px-12 py-24 md:py-32">
             <Reveal>
               <div className="max-w-[600px] mb-14">
-                <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#f5f4f0]/50">
-                  Evolução · 2019 — 2026
-                </p>
-                <h2 className="mt-4 font-serif-editorial font-light text-[38px] md:text-[50px] leading-[1.04] tracking-[-0.02em]">
+                <h2 className="font-serif-editorial font-light text-[38px] md:text-[50px] leading-[1.04] tracking-[-0.02em]">
                   Histórico
                 </h2>
               </div>
@@ -169,10 +158,7 @@ export default function ProspectaPage() {
             <Reveal>
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
                 <div className="max-w-[620px]">
-                  <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#0a0a0b]/50">
-                    Arquivo · 2026
-                  </p>
-                  <h2 className="mt-4 font-serif-editorial font-light text-[38px] md:text-[52px] leading-[1.04] tracking-[-0.02em]">
+                  <h2 className="font-serif-editorial font-light text-[38px] md:text-[52px] leading-[1.04] tracking-[-0.02em]">
                     Cartas da Gestão
                   </h2>
                   <p className="mt-4 text-[15px] leading-[1.65] text-[#0a0a0b]/68">
@@ -180,7 +166,7 @@ export default function ProspectaPage() {
                   </p>
                 </div>
 
-                <p className="text-[13px] font-mono text-[#0a0a0b]/50 tabular-nums">
+                <p className="text-[13px] text-[#0a0a0b]/50 tabular-nums">
                   {MANAGEMENT_LETTERS.length} edições publicadas em 2026
                 </p>
               </div>
@@ -192,11 +178,11 @@ export default function ProspectaPage() {
                   <article className="bg-[#f5f4f0] p-7 md:p-8 rounded-[2px] h-full flex flex-col justify-between min-h-[240px]">
                     <div>
                       <div className="flex items-center justify-between gap-3">
-                        <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#0a0a0b]/50 tabular-nums">
+                        <span className="text-[11px] uppercase tracking-[0.14em] text-[#0a0a0b]/50 tabular-nums">
                           {letter.pages} páginas
                         </span>
                         {letter.badge && (
-                          <span className="text-[11px] font-mono px-2.5 py-0.5 bg-[#0a0a0b] text-[#f5f4f0] rounded-[2px]">
+                          <span className="text-[11px] px-2.5 py-0.5 bg-[#0a0a0b] text-[#f5f4f0] rounded-[2px]">
                             {letter.badge}
                           </span>
                         )}
@@ -236,7 +222,7 @@ export default function ProspectaPage() {
           <Reveal className="max-w-[1360px] mx-auto px-6 md:px-12 py-16 md:py-20">
             <div className="bg-[#111113] p-8 md:p-10 rounded-[2px] flex flex-col md:flex-row md:items-center justify-between gap-8">
               <div className="max-w-[720px]">
-                <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#f5f4f0]/50">
+                <p className="text-[11px] uppercase tracking-[0.18em] text-[#f5f4f0]/50">
                   Disclaimer
                 </p>
                 <p className="mt-3 text-[15px] leading-[1.7] text-[#f5f4f0]/78">

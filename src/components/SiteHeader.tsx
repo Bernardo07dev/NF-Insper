@@ -91,12 +91,26 @@ export function SiteHeader() {
             Sobre
           </Link>
           <Link
+            href="/equipe"
+            className={`transition-colors cursor-pointer ${isLight ? "hover:text-[#0a0a0b]" : "hover:text-[#f5f4f0]"
+              }`}
+          >
+            Equipe
+          </Link>
+          <Link
             href="/areas"
             className={`transition-colors cursor-pointer ${
               isLight ? "hover:text-[#0a0a0b]" : "hover:text-[#f5f4f0]"
             }`}
           >
             Áreas
+          </Link>
+          <Link
+            href="/alumni"
+            className={`transition-colors cursor-pointer ${isLight ? "hover:text-[#0a0a0b]" : "hover:text-[#f5f4f0]"
+              }`}
+          >
+            Alumni
           </Link>
           <Link
             href="/prospecta"

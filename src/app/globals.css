@@ -50,7 +50,7 @@ body {
 }
 
 .font-serif-editorial {
-  font-family: var(--font-cormorant), Georgia, serif;
+  font-family: var(--font-avenir-next), var(--font-manrope), -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 a,

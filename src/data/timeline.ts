@@ -26,16 +26,10 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
     note: "Valores teóricos, sem contabilização de impostos, taxas de administração ou performance.",
   },
   {
-    year: "2021",
-    title: "Núcleo quantitativo",
-    description:
-      "Desenvolvimento de projetos de High Frequency Trading (HFT), algoritmos de reversão à média e long & short por cointegração com econometria e Machine Learning.",
-  },
-  {
     year: "2023",
     title: "11 empresas analisadas e visitas a bancos",
     description:
-      "Analistas e trainees de Equity Research cobrem 11 companhias listadas em um único semestre. A liga realiza visitas institucionais ao Bradesco BBI e ao BNP Paribas.",
+      "Analistas e trainees de Public Equities cobrem 11 companhias listadas em um único semestre. A liga realiza visitas institucionais ao Bradesco BBI e ao BNP Paribas.",
   },
   {
     year: "2024",

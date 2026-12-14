@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Reveal } from "@/components/Reveal";
+import { TimelineSection } from "@/components/TimelineSection";
 import { TIMELINE_MILESTONES } from "@/data/timeline";
 
 export const metadata: Metadata = {
@@ -19,8 +20,8 @@ const TRACK_STEPS = [
   },
   {
     step: "02",
-    role: "Analista",
-    desc: "Aprofundamento técnico em Equity Research, M&A, Private Equity, Asset Management ou Quant, com entregas contínuas ao longo do semestre.",
+    role: "Membro",
+    desc: "Aprofundamento técnico em Asset Management (Public Equities, Renda Fixa & FX e Commodities), M&A ou Private Equity, com entregas contínuas ao longo do semestre.",
   },
   {
     step: "03",
@@ -53,8 +54,43 @@ const ROUTINE_ITEMS = [
   {
     num: "04",
     title: "Entregas de projeto",
-    desc: "Ciclos semestrais estruturados em Corporate Finance, Asset Management e Quant, com premiações internas ao encerramento de cada semestre.",
+    desc: "Ciclos semestrais estruturados em Asset Management e Corporate Finance, com premiações internas ao encerramento de cada semestre.",
   },
+];
+
+const ICON_PROPS = {
+  width: 28,
+  height: 28,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.5,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true,
+};
+
+// Ordem igual à de ROUTINE_ITEMS: capacitações, apresentações, visitas, entregas
+const ROUTINE_ICONS = [
+  <svg key="capacitacoes" {...ICON_PROPS}>
+    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+  </svg>,
+  <svg key="apresentacoes" {...ICON_PROPS}>
+    <path d="M2 3h20" />
+    <path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" />
+    <path d="m7 21 5-5 5 5" />
+  </svg>,
+  <svg key="visitas" {...ICON_PROPS}>
+    <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+    <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+    <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+    <path d="M10 6h4M10 10h4M10 14h4M10 18h4" />
+  </svg>,
+  <svg key="entregas" {...ICON_PROPS}>
+    <path d="M3 3v18h18" />
+    <path d="m19 9-5 5-4-4-3 3" />
+  </svg>,
 ];
 
 export default function SobrePage() {
@@ -71,10 +107,7 @@ export default function SobrePage() {
           <div className="max-w-[1360px] mx-auto px-6 md:px-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-end">
               <div className="lg:col-span-7">
-                <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#f5f4f0]/50">
-                  Institucional · Desde 2016
-                </p>
-                <h1 className="mt-5 font-serif-editorial font-light text-[clamp(42px,5.8vw,78px)] leading-[1.02] tracking-[-0.02em] text-[#f5f4f0]">
+                <h1 className="font-serif-editorial font-light text-[clamp(42px,5.8vw,78px)] leading-[1.02] tracking-[-0.02em] text-[#f5f4f0]">
                   Sobre o Núcleo de Finanças
                 </h1>
               </div>
@@ -82,10 +115,8 @@ export default function SobrePage() {
               <div className="lg:col-span-5">
                 <p className="text-[15px] md:text-[16px] leading-[1.7] text-[#f5f4f0]/75">
                   Fundado em 2016, o Núcleo de Finanças é uma liga de mercado financeiro do Insper que busca aproximar os alunos à realidade do mercado através da entrega de projetos em{" "}
-                  <span className="text-[#f5f4f0]">Equity Research</span> e{" "}
-                  <span className="text-[#f5f4f0]">Quant</span> — hoje organizados também em{" "}
-                  <span className="text-[#f5f4f0]">Corporate Finance</span> (M&amp;A e Private Equity) e{" "}
-                  <span className="text-[#f5f4f0]">Asset Management</span>.
+                  <span className="text-[#f5f4f0]">Asset Management</span> (Public Equities, Renda Fixa &amp; FX e Commodities) e{" "}
+                  <span className="text-[#f5f4f0]">Corporate Finance</span> (M&amp;A e Private Equity).
                 </p>
                 <p className="mt-4 text-[14px] leading-[1.65] text-[#f5f4f0]/58">
                   Para isso, contamos com parceiros como J.P. Morgan, Bradesco BBI, XP Inc, BNP Paribas e MMZR Family Office, que oferecem capacitações voltadas ao desenvolvimento de cada integrante.
@@ -95,25 +126,26 @@ export default function SobrePage() {
           </div>
         </section>
 
-        {/* 2. Missão — Faixa clara editorial */}
+        {/* 2. Missão — Faixa clara editorial estruturada */}
         <section
           data-header-theme="light"
           className="bg-[#f5f4f0] text-[#0a0a0b] border-b border-[#0a0a0b]/10"
         >
-          <Reveal className="max-w-[1360px] mx-auto px-6 md:px-12 py-20 md:py-28">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-              <div className="lg:col-span-3">
-                <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#0a0a0b]/50">
+          <Reveal className="max-w-[1360px] mx-auto px-6 md:px-12 py-20 md:py-22">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              <div className="lg:col-span-4">
+                <h2 className="font-serif-editorial font-light text-[34px] md:text-[42px] leading-[1.06] tracking-[-0.02em] text-[#0a0a0b]">
                   Nossa Missão
-                </p>
-              </div>
-              <div className="lg:col-span-9">
-                <blockquote className="font-serif-editorial font-light text-[clamp(30px,4vw,52px)] leading-[1.12] tracking-[-0.015em] text-[#0a0a0b]">
-                  &ldquo;Aproximar os nossos membros à realidade do Mercado Financeiro.&rdquo;
-                </blockquote>
-                <p className="mt-6 text-[14px] text-[#0a0a0b]/60 max-w-[540px] leading-[1.65]">
+                </h2>
+                <p className="mt-4 text-[15px] text-[#0a0a0b]/68 leading-[1.65]">
                   O contato contínuo com instituições parceiras sustenta essa missão ao longo de cada semestre, por meio de capacitações, mentorias, palestras e visitas.
                 </p>
+              </div>
+
+              <div className="lg:col-span-8 lg:border-l lg:border-[#0a0a0b]/15 lg:pl-12">
+                <blockquote className="font-serif-editorial font-light text-[clamp(30px,3.8vw,50px)] leading-[1.12] tracking-[-0.015em] text-[#0a0a0b]">
+                  &ldquo;Aproximar os nossos membros à realidade do Mercado Financeiro.&rdquo;
+                </blockquote>
               </div>
             </div>
           </Reveal>
@@ -128,10 +160,7 @@ export default function SobrePage() {
           <div className="max-w-[1360px] mx-auto px-6 md:px-12 py-24 md:py-32">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
               <Reveal className="lg:col-span-4 lg:sticky lg:top-28">
-                <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#f5f4f0]/50">
-                  Trajetória · 2016 — 2026
-                </p>
-                <h2 className="mt-4 font-serif-editorial font-light text-[38px] md:text-[52px] leading-[1.04] tracking-[-0.02em]">
+                <h2 className="font-serif-editorial font-light text-[38px] md:text-[52px] leading-[1.04] tracking-[-0.02em]">
                   Linha do tempo
                 </h2>
                 <p className="mt-5 text-[15px] leading-[1.65] text-[#f5f4f0]/65">
@@ -139,32 +168,8 @@ export default function SobrePage() {
                 </p>
               </Reveal>
 
-              <div className="lg:col-span-8 space-y-8 md:space-y-10">
-                {TIMELINE_MILESTONES.map((item, idx) => (
-                  <Reveal key={item.year} delay={idx * 40}>
-                    <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-8 items-start bg-[#111113] p-7 md:p-9 rounded-[2px]">
-                      <div className="sm:col-span-3">
-                        <span className="font-serif-editorial font-light text-[36px] md:text-[44px] leading-none tracking-[-0.02em] text-[#f5f4f0] tabular-nums">
-                          {item.year}
-                        </span>
-                      </div>
-
-                      <div className="sm:col-span-9">
-                        <h3 className="font-serif-editorial text-[24px] md:text-[27px] leading-[1.2] text-[#f5f4f0]">
-                          {item.title}
-                        </h3>
-                        <p className="mt-3 text-[15px] leading-[1.7] text-[#f5f4f0]/72">
-                          {item.description}
-                        </p>
-                        {item.note && (
-                          <p className="mt-3 text-[12px] leading-[1.55] text-[#f5f4f0]/45">
-                            {item.note}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-                  </Reveal>
-                ))}
+              <div className="lg:col-span-8">
+                <TimelineSection milestones={TIMELINE_MILESTONES} />
               </div>
             </div>
           </div>
@@ -176,20 +181,14 @@ export default function SobrePage() {
           data-header-theme="light"
           className="bg-white text-[#0a0a0b] border-b border-[#0a0a0b]/10"
         >
-          <Reveal className="max-w-[1360px] mx-auto px-6 md:px-12 py-24 md:py-32">
+          <Reveal className="max-w-[1360px] mx-auto px-6 md:px-12 py-18 md:py-22">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-end mb-16">
               <div className="lg:col-span-7">
-                <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#0a0a0b]/50">
-                  Estrutura &amp; Carreira Interna
-                </p>
-                <h2 className="mt-4 font-serif-editorial font-light text-[38px] md:text-[50px] leading-[1.04] tracking-[-0.02em]">
-                  Como funciona
+                <h2 className="font-serif-editorial font-light text-[38px] md:text-[50px] leading-[1.04] tracking-[-0.02em]">
+                  Organização
                 </h2>
               </div>
               <div className="lg:col-span-5">
-                <p className="text-[15px] leading-[1.65] text-[#0a0a0b]/68">
-                  A entrada acontece pelo programa de <strong className="font-medium text-[#0a0a0b]">Trainee</strong>, aberto a alunos de todos os cursos do Insper. Os mandatos são semestrais e os projetos culminam em premiações internas.
-                </p>
               </div>
             </div>
 
@@ -200,9 +199,6 @@ export default function SobrePage() {
                   className="bg-white p-8 flex flex-col justify-between min-h-[240px]"
                 >
                   <div>
-                    <span className="text-[11px] font-mono tracking-[0.14em] text-[#0a0a0b]/45">
-                      {item.step}
-                    </span>
                     <h3 className="mt-4 font-serif-editorial text-[26px] leading-[1.15] text-[#0a0a0b]">
                       {item.role}
                     </h3>
@@ -214,62 +210,61 @@ export default function SobrePage() {
               ))}
             </div>
 
-            {/* Premiações internas */}
-            <div className="mt-10 bg-[#f5f4f0] border border-[#0a0a0b]/12 px-6 md:px-8 py-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div>
-                <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#0a0a0b]/50">
-                  Reconhecimento semestral
-                </p>
-                <p className="mt-1.5 text-[14px] md:text-[15px] text-[#0a0a0b]/80">
-                  Ao fim de cada semestre, a liga reconhece os destaques com premiações internas, incluindo{" "}
-                  <span className="font-medium text-[#0a0a0b]">&ldquo;Melhor Projeto de Trainees&rdquo;</span> e{" "}
-                  <span className="font-medium text-[#0a0a0b]">&ldquo;Melhor célula de Asset Management&rdquo;</span>.
-                </p>
-              </div>
-            </div>
           </Reveal>
         </section>
 
-        {/* 5. Rotina do semestre — Claro suave */}
+        {/* 5. Rotina do semestre — Ledger editorial que culmina no encerramento */}
         <section
           data-header-theme="light"
           className="bg-[#f5f4f0] text-[#0a0a0b] border-b border-[#0a0a0b]/10"
         >
-          <Reveal className="max-w-[1360px] mx-auto px-6 md:px-12 py-24 md:py-32">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-              <div className="lg:col-span-4 lg:sticky lg:top-28">
-                <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#0a0a0b]/50">
-                  Ciclo Semestral
-                </p>
-                <h2 className="mt-4 font-serif-editorial font-light text-[38px] md:text-[48px] leading-[1.05] tracking-[-0.02em]">
-                  Rotina do semestre
-                </h2>
-                <p className="mt-5 text-[15px] leading-[1.65] text-[#0a0a0b]/68">
-                  Cada semestre combina formação técnica, contato direto com executivos e entregas práticas avaliadas pelo mercado.
-                </p>
-              </div>
-
-              <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-px bg-[#0a0a0b]/12 border border-[#0a0a0b]/12">
-                {ROUTINE_ITEMS.map((item) => (
-                  <div
-                    key={item.num}
-                    className="bg-[#f5f4f0] p-8 md:p-9 flex flex-col justify-between min-h-[210px]"
-                  >
-                    <span className="text-[11px] font-mono tracking-[0.14em] text-[#0a0a0b]/45">
-                      {item.num}
-                    </span>
-                    <div className="mt-6">
-                      <h3 className="font-serif-editorial text-[24px] leading-[1.2] text-[#0a0a0b]">
-                        {item.title}
-                      </h3>
-                      <p className="mt-3 text-[14px] leading-[1.6] text-[#0a0a0b]/68">
-                        {item.desc}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
+          <Reveal className="max-w-[1360px] mx-auto px-6 md:px-12 py-18 md:py-20">
+            {/* Cabeçalho */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-16 items-end mb-6 md:mb-8">
+              <h2 className="lg:col-span-6 font-serif-editorial font-light text-[38px] md:text-[56px] leading-[1.02] tracking-[-0.02em]">
+                Rotina do semestre
+              </h2>
             </div>
+
+            {/* Linhas do ciclo */}
+            <div className="">
+              {ROUTINE_ITEMS.map((item, idx) => (
+                <div
+                  key={item.num}
+                  className="group relative grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-center py-8 md:py-6 border-b border-[#0a0a0b]/15"
+                >
+                  {/* Barra de progresso que preenche no hover */}
+                  <div className="md:col-span-1 text-[#0a0a0b]/45 group-hover:text-[#0a0a0b] transition-colors">
+                    {ROUTINE_ICONS[idx]}
+                  </div>
+
+                  <h3 className="md:col-span-5 font-serif-editorial font-light text-[16px] md:text-[20px] leading-[1.1] tracking-[-0.015em] text-[#0a0a0b] group-hover:translate-x-1 transition-transform duration-300">
+                    {item.title}
+                  </h3>
+
+                  <p className="md:col-span-6 text-[14px] md:text-[15px] leading-[1.7] text-[#0a0a0b]/65 group-hover:text-[#0a0a0b]/85 transition-colors">
+                    {item.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            {/* Encerramento: o momento que fecha o ciclo */}
+            {/* <div className="mt-10 bg-[#0a0a0b] text-[#f5f4f0] px-8 md:px-12 py-10 md:py-12 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center">
+              <div className="md:col-span-5">
+                <p className="text-[13px] text-[#f5f4f0]/50">
+                  Fim do ciclo
+                </p>
+                <h3 className="mt-2 font-serif-editorial font-light text-[30px] md:text-[38px] leading-[1.08] tracking-[-0.015em]">
+                  Encerramento do semestre
+                </h3>
+              </div>
+              <p className="md:col-span-7 text-[15px] leading-[1.7] text-[#f5f4f0]/75">
+                Os destaques são reconhecidos com premiações internas, como{" "}
+                <span className="text-[#f5f4f0]">&ldquo;Melhor Projeto de Trainees&rdquo;</span> e{" "}
+                <span className="text-[#f5f4f0]">&ldquo;Melhor célula de Asset Management&rdquo;</span>.
+              </p>
+            </div> */}
           </Reveal>
         </section>
 
@@ -278,34 +273,6 @@ export default function SobrePage() {
           data-header-theme="dark"
           className="bg-[#0a0a0b] text-[#f5f4f0] border-t border-[#f5f4f0]/12"
         >
-          <Reveal className="max-w-[1360px] mx-auto px-6 md:px-12 py-20 md:py-24">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
-              <div className="max-w-[560px]">
-                <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#f5f4f0]/50">
-                  Próximo passo
-                </p>
-                <h2 className="mt-3 font-serif-editorial font-light text-[34px] md:text-[44px] leading-[1.08] tracking-[-0.015em]">
-                  Conheça nossas áreas de atuação
-                </h2>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-4">
-                <Link
-                  href="/#areas"
-                  className="inline-flex items-center gap-2.5 bg-[#f5f4f0] text-[#0a0a0b] text-[14px] font-medium px-6 py-3.5 rounded-[2px] hover:bg-[#e2e0da] transition-colors cursor-pointer"
-                >
-                  Explorar áreas
-                  <span aria-hidden="true">→</span>
-                </Link>
-                <Link
-                  href="/#ps"
-                  className="inline-flex items-center px-6 py-3.5 text-[14px] font-medium border border-[#f5f4f0]/25 rounded-[2px] hover:bg-[#f5f4f0]/10 hover:border-[#f5f4f0] transition-colors cursor-pointer"
-                >
-                  Processo Seletivo
-                </Link>
-              </div>
-            </div>
-          </Reveal>
         </section>
       </main>
 

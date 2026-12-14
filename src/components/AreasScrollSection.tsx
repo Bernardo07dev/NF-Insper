@@ -3,12 +3,40 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
-const AREAS = [
+interface AreaItem {
+  num: string;
+  title: string;
+  line: string;
+  href: string;
+  subItems?: { num: string; label: string; desc: string; href: string }[];
+}
+
+const AREAS: AreaItem[] = [
   {
     num: "01",
-    title: "Equity Research",
-    line: "Cobertura de empresas listadas em seis entregas semestrais até o valuation.",
-    href: "/areas#equity-research",
+    title: "Asset Management",
+    line: "Gestão macro top-down do fundo fictício Prospecta FIM.",
+    href: "/areas#asset-management",
+    subItems: [
+      {
+        num: "1.1",
+        label: "Public Equities",
+        desc: "Cobertura fundamentalista de ações nacionais e globais",
+        href: "/areas#public-equities",
+      },
+      {
+        num: "1.2",
+        label: "Renda Fixa & FX",
+        desc: "Juros locais, títulos soberanos e moedas",
+        href: "/areas#asset-management",
+      },
+      {
+        num: "1.3",
+        label: "Commodities",
+        desc: "Teses direcionais e relativas globais",
+        href: "/areas#asset-management",
+      },
+    ],
   },
   {
     num: "02",
@@ -21,18 +49,6 @@ const AREAS = [
     title: "Private Equity",
     line: "Frente dedicada ao investimento em empresas privadas e aplicações no Brasil.",
     href: "/areas#private-equity",
-  },
-  {
-    num: "04",
-    title: "Asset Management",
-    line: "Gestão macro top-down do fundo fictício Prospecta FIM.",
-    href: "/areas#asset-management",
-  },
-  {
-    num: "05",
-    title: "Quant",
-    line: "Estratégias quantitativas, arbitragem estatística e Machine Learning.",
-    href: "/areas#quant",
   },
 ];
 
@@ -88,23 +104,20 @@ export function AreasScrollSection() {
       data-header-theme="dark"
       className="bg-[#0a0a0b] text-[#f5f4f0] border-t border-[#f5f4f0]/12"
     >
-      <div className="max-w-[1360px] mx-auto px-6 md:px-12 py-24 md:py-36">
+      <div className="max-w-[1360px] mx-auto px-6 md:px-12 py-18 md:py-26">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
           {/* Sticky left editorial index with live scroll progress rail */}
           <div className="lg:col-span-4 lg:sticky lg:top-28">
-            <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#f5f4f0]/45">
+            {/* <p className="text-[11px] uppercase tracking-[0.18em] text-[#f5f4f0]/45">
               Frentes de atuação
-            </p>
+            </p> */}
             <h2 className="mt-4 font-serif-editorial font-light text-[38px] md:text-[52px] leading-[1.04] tracking-[-0.02em] text-[#f5f4f0]">
               Áreas
             </h2>
 
             {/* Scroll-scrubbed progress indicator */}
-            <div className="mt-8 flex items-center gap-4">
-              <span className="text-[12px] font-mono text-[#f5f4f0] tabular-nums">
-                {AREAS[activeIdx].num}
-              </span>
-              <div className="relative h-px flex-1 max-w-[140px] bg-[#f5f4f0]/15 overflow-hidden">
+            <div className="mt-8">
+              <div className="relative h-[3px] w-full max-w-[180px] bg-[#f5f4f0]/15 overflow-hidden rounded-full">
                 <div
                   className="absolute inset-y-0 left-0 bg-[#f5f4f0] origin-left will-change-transform"
                   style={{
@@ -113,13 +126,10 @@ export function AreasScrollSection() {
                   }}
                 />
               </div>
-              <span className="text-[12px] font-mono text-[#f5f4f0]/40 tabular-nums">
-                0{AREAS.length}
-              </span>
             </div>
 
             <p className="mt-5 text-[14px] leading-[1.6] text-[#f5f4f0]/55 max-w-[300px]">
-              Cinco frentes que cobrem análise fundamentalista, transações, gestão macro e estratégias quantitativas.
+              Três frentes que cobrem gestão macro, análise fundamentalista de ações e transações de Corporate Finance.
             </p>
 
             <Link
@@ -145,11 +155,10 @@ export function AreasScrollSection() {
               const shiftX = hoveredIdx === idx ? 14 : focus * 12;
 
               return (
-                <Link
+                <div
                   key={area.title}
-                  href={area.href}
                   onMouseEnter={() => setHoveredIdx(idx)}
-                  className={`group relative block py-6 md:py-7 pl-5 pr-9 md:pr-11 -mx-5 border-b border-[#f5f4f0]/15 transition-colors duration-300 ${
+                  className={`group relative py-6 md:py-7 pl-5 pr-9 md:pr-11 -mx-5 border-b border-[#f5f4f0]/15 transition-colors duration-300 ${
                     isActive
                       ? "bg-[#f5f4f0]/[0.04]"
                       : "hover:bg-[#f5f4f0]/[0.03]"
@@ -165,33 +174,64 @@ export function AreasScrollSection() {
                   />
 
                   <div
-                    className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline transition-opacity duration-300 will-change-transform"
+                    className="transition-opacity duration-300 will-change-transform"
                     style={{
                       transform: `translate3d(${shiftX.toFixed(1)}px, 0, 0)`,
                       opacity: isActive ? 1 : 0.48 + focus * 0.35,
                     }}
                   >
-                    <span className="md:col-span-1 text-[12px] font-mono text-[#f5f4f0]/45">
-                      {area.num}
-                    </span>
-                    <h3 className="md:col-span-5 font-serif-editorial font-light text-[28px] md:text-[36px] leading-[1.08] tracking-[-0.015em] text-[#f5f4f0]">
-                      {area.title}
-                    </h3>
-                    <p className="md:col-span-5 text-[14px] leading-[1.55] text-[#f5f4f0]/70">
-                      {area.line}
-                    </p>
-                    <span
-                      className={`md:col-span-1 md:text-right text-[18px] transition-transform duration-300 ${
-                        isActive
-                          ? "text-[#f5f4f0] translate-x-1"
-                          : "text-[#f5f4f0]/35"
-                      }`}
-                      aria-hidden="true"
+                    <Link
+                      href={area.href}
+                      className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-center cursor-pointer"
                     >
-                      →
-                    </span>
+                      <h3 className="md:col-span-5 font-serif-editorial font-light text-[28px] md:text-[36px] leading-[1.08] tracking-[-0.015em] text-[#f5f4f0]">
+                        {area.title}
+                      </h3>
+                      <p className="md:col-span-6 text-[14px] leading-[1.55] text-[#f5f4f0]/70">
+                        {area.line}
+                      </p>
+                      <span
+                        className={`md:col-span-1 md:text-right text-[18px] transition-transform duration-300 ${
+                          isActive
+                            ? "text-[#f5f4f0] translate-x-1"
+                            : "text-[#f5f4f0]/35"
+                        }`}
+                        aria-hidden="true"
+                      >
+                        →
+                      </span>
+                    </Link>
+
+                    {area.subItems && (
+                      <div className="mt-7 pl-6 md:pl-8 border-l border-[#f5f4f0]/25 divide-y divide-[#f5f4f0]/10">
+                        {area.subItems.map((sub) => (
+                          <Link
+                            key={sub.label}
+                            href={sub.href}
+                            className="group/sub relative grid grid-cols-1 md:grid-cols-12 gap-1.5 md:gap-6 items-center py-4 px-4 -mx-4 hover:bg-[#f5f4f0]/[0.05] transition-colors cursor-pointer"
+                          >
+                            <span
+                              className="absolute -left-[8px] md:-left-[16px] top-1/2 w-3 md:w-5 h-px bg-[#f5f4f0]/25 group-hover/sub:bg-[#f5f4f0]/70 transition-colors"
+                              aria-hidden="true"
+                            />
+                            <span className="md:col-span-5 font-serif-editorial font-light text-[22px] md:text-[26px] leading-[1.15] tracking-[-0.01em] text-[#f5f4f0]/90 group-hover/sub:text-[#f5f4f0] transition-colors">
+                              {sub.label}
+                            </span>
+                            <span className="md:col-span-6 text-[13px] leading-[1.5] text-[#f5f4f0]/55 group-hover/sub:text-[#f5f4f0]/75 transition-colors">
+                              {sub.desc}
+                            </span>
+                            <span
+                              className="hidden md:block md:col-span-1 text-right text-[15px] text-[#f5f4f0]/35 group-hover/sub:text-[#f5f4f0] group-hover/sub:translate-x-1 transition-all"
+                              aria-hidden="true"
+                            >
+                              →
+                            </span>
+                          </Link>
+                        ))}
+                      </div>
+                    )}
                   </div>
-                </Link>
+                </div>
               );
             })}
           </div>
