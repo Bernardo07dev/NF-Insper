@@ -14,7 +14,7 @@ export default function EquipePage() {
     <div className="min-h-screen bg-[#0a0a0b] text-[#f5f4f0]">
       <SiteHeader />
 
-      <main className="pt-20 bg-white">
+      <main className=" bg-white">
         <BoardSection />
       </main>
 

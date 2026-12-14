@@ -47,7 +47,7 @@ export default function ProspectaPage() {
         {/* 1. Hero */}
         <section
           data-header-theme="dark"
-          className="bg-[#0a0a0b] text-[#f5f4f0] pt-36 pb-20 md:pt-44 md:pb-28"
+          className="bg-[#0a0a0b] text-[#f5f4f0] pt-36 pb-20 md:pt-28 md:pb-28"
         >
           <div className="max-w-[1360px] mx-auto px-6 md:px-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-end">
@@ -117,7 +117,7 @@ export default function ProspectaPage() {
           data-header-theme="dark"
           className="bg-[#0a0a0b] text-[#f5f4f0]"
         >
-          <div className="max-w-[1360px] mx-auto px-6 md:px-12 py-24 md:py-32">
+          <div className="max-w-[1360px] mx-auto px-6 md:px-12 py-18 md:py-22">
             <Reveal>
               <div className="max-w-[600px] mb-14">
                 <h2 className="font-serif-editorial font-light text-[38px] md:text-[50px] leading-[1.04] tracking-[-0.02em]">
@@ -154,7 +154,7 @@ export default function ProspectaPage() {
           data-header-theme="light"
           className="bg-white text-[#0a0a0b] scroll-mt-20"
         >
-          <div className="max-w-[1360px] mx-auto px-6 md:px-12 py-24 md:py-32">
+          <div className="max-w-[1360px] mx-auto px-6 md:px-12 py-18 md:py-22">
             <Reveal>
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
                 <div className="max-w-[620px]">
@@ -214,34 +214,7 @@ export default function ProspectaPage() {
           </div>
         </section>
 
-        {/* 5. Aviso legal / Disclaimer */}
-        <section
-          data-header-theme="dark"
-          className="bg-[#0a0a0b] text-[#f5f4f0]"
-        >
-          <Reveal className="max-w-[1360px] mx-auto px-6 md:px-12 py-16 md:py-20">
-            <div className="bg-[#111113] p-8 md:p-10 rounded-[2px] flex flex-col md:flex-row md:items-center justify-between gap-8">
-              <div className="max-w-[720px]">
-                <p className="text-[11px] uppercase tracking-[0.18em] text-[#f5f4f0]/50">
-                  Disclaimer
-                </p>
-                <p className="mt-3 text-[15px] leading-[1.7] text-[#f5f4f0]/78">
-                  Fundo fictício, com fins exclusivamente educacionais. Valores teóricos, sem impostos ou taxas. Não constitui recomendação de investimento.
-                </p>
-              </div>
 
-              <div className="shrink-0">
-                <Link
-                  href="/areas#asset-management"
-                  className="inline-flex items-center gap-2 px-5 py-3 text-[13px] font-medium border border-[#f5f4f0]/25 rounded-[2px] hover:bg-[#f5f4f0]/10 hover:border-[#f5f4f0] transition-colors cursor-pointer"
-                >
-                  Ver área de Asset Management
-                  <span aria-hidden="true">→</span>
-                </Link>
-              </div>
-            </div>
-          </Reveal>
-        </section>
       </main>
 
       <SiteFooter />
