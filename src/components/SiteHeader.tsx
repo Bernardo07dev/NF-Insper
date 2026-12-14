@@ -57,15 +57,8 @@ export function SiteHeader() {
             }`}
             aria-hidden="true"
           />
-          <span className="font-serif-editorial text-[16px] leading-[1.1] tracking-[0.01em]">
-            Núcleo de Finanças
-            <span
-              className={`block text-[13px] transition-colors ${
-                isLight ? "text-[#0a0a0b]/65" : "text-[#f5f4f0]/70"
-              }`}
-            >
-              Insper
-            </span>
+          <span className="font-serif-editorial text-[16px] leading-none tracking-[0.01em]">
+            Insper
           </span>
         </Link>
 

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BullHero3D } from "@/components/BullHero3D";
+import { LogoHero3D } from "@/components/LogoHero3D";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Reveal } from "@/components/Reveal";
@@ -12,14 +12,14 @@ export default function HomePage() {
     <div className="min-h-screen bg-[#0a0a0b] text-[#f5f4f0]">
       <SiteHeader />
 
-      {/* Hero with real-time Three.js 3D sculptural relief */}
+      {/* Hero with real-time Three.js 3D logo */}
       <main>
         <section
           data-header-theme="dark"
           className="relative min-h-[100svh] flex flex-col justify-end overflow-hidden isolate"
         >
           {/* WebGL 3D Canvas */}
-          <BullHero3D interactive />
+          <LogoHero3D interactive />
 
           {/* Editorial gradient masks so left typography stays calm and legible */}
           <div
@@ -95,7 +95,7 @@ export default function HomePage() {
         >
           <div className="max-w-[1200px] mx-auto px-6 md:px-6 py-10 md:py-16">
             <div className="flex flex-col items-center text-center">
-              <h2 className="font-light text-[32px] md:text-[38px] leading-[1.1] tracking-[-0.02em] text-[#0a0a0b]">
+              <h2 className="font-light text-[24px] md:text-[28px] leading-[1.1] tracking-[-0.02em] text-[#0a0a0b]">
                 Nossos números em 2026.2
               </h2>
               {/* <div
@@ -104,7 +104,7 @@ export default function HomePage() {
               /> */}
             </div>
 
-            <div className="mt-14 md:mt-16 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-y-12 gap-x-8 text-center">
+            <div className="mt-10 md:mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-y-10 gap-x-8 text-center">
               {[
                 { value: "35", plus: false, label: "Membros" },
                 { value: "21", plus: true, label: "Parceiros" },
@@ -120,7 +120,7 @@ export default function HomePage() {
                   key={item.label}
                   className="flex flex-col items-center"
                 >
-                  <div className="font-serif-editorial font-normal text-[48px] md:text-[60px] leading-none tracking-[-0.025em] text-[#0a0a0b] tabular-nums">
+                  <div className="font-serif-editorial font-normal text-[36px] md:text-[44px] leading-none tracking-[-0.025em] text-[#0a0a0b] tabular-nums">
                     {item.value}
                     {item.plus && (
                       <span className="align-top text-[0.46em] font-sans font-medium text-[#0a0a0b]/70 ml-0.5">
@@ -128,7 +128,7 @@ export default function HomePage() {
                       </span>
                     )}
                   </div>
-                  <p className="mt-4 text-[14px] md:text-[15px] leading-[1.45] text-[#0a0a0b]/72 max-w-[160px]">
+                  <p className="mt-3 text-[12px] md:text-[13px] leading-[1.45] text-[#0a0a0b]/72 max-w-[160px]">
                     {item.label}
                   </p>
                 </div>
@@ -137,133 +137,61 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 3. O que fazemos — Branco puro, layout editorial assimétrico */}
-        <section data-header-theme="light" className="bg-white text-[#0a0a0b] border-t border-[#0a0a0b]/10">
-          <Reveal className="max-w-[1360px] mx-auto px-6 md:px-12 py-16 md:py-22">
+        {/* 3. O que fazemos — Branco puro, índice editorial com réguas tipográficas */}
+        <section
+          data-header-theme="light"
+          className="bg-white text-[#0a0a0b] border-t border-[#0a0a0b]/10"
+        >
+          <Reveal className="max-w-[1360px] mx-auto px-6 md:px-12 py-20 md:py-28">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
               <div className="lg:col-span-4 lg:sticky lg:top-28">
-                <h2 className="mt-4 font-serif-editorial font-light text-[38px] md:text-[48px] leading-[1.05] tracking-[-0.02em] text-[#0a0a0b]">
+                <h2 className="font-serif-editorial font-light text-[36px] md:text-[44px] leading-[1.06] tracking-[-0.02em] text-[#0a0a0b]">
                   O que fazemos
                 </h2>
-                <p className="mt-5 text-[15px] leading-[1.65] text-[#0a0a0b]/68">
+                <p className="mt-5 max-w-[36ch] text-[15px] leading-[1.65] text-[#0a0a0b]/68">
                   A rotina semestral combina entregas técnicas, contato direto com profissionais e imersão nas principais instituições do mercado.
                 </p>
                 <Link
                   href="/sobre"
-                  className="mt-8 inline-flex items-center gap-2.5 text-[13px] font-medium text-[#0a0a0b] border-b border-[#0a0a0b] pb-1.5 hover:opacity-65 transition-opacity"
+                  className="mt-8 inline-flex items-center gap-2 text-[14px] font-medium text-[#0a0a0b] border-b border-[#0a0a0b]/35 pb-1 hover:border-[#0a0a0b] transition-colors cursor-pointer"
                 >
                   Conheça nossa história
                   <span aria-hidden="true">→</span>
                 </Link>
               </div>
 
-              <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-px bg-[#0a0a0b]/12 border border-[#0a0a0b]/12">
+              <ul className="lg:col-span-8 border-t border-[#0a0a0b]/12 divide-y divide-[#0a0a0b]/12">
                 {[
                   {
                     title: "Projetos práticos",
                     desc: "Análises semestrais em grupo com acompanhamento de heads, mentores e comunidade alumni da liga.",
-                    icon: (
-                      <svg
-                        width="28"
-                        height="28"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M3 3v18h18" />
-                        <path d="m19 9-5 5-4-4-3 3" />
-                      </svg>
-                    ),
                   },
                   {
                     title: "Capacitações técnicas",
                     desc: "Treinamentos ministrados por membros, ex-membros, profissionais e instituições parceiras.",
-                    icon: (
-                      <svg
-                        width="28"
-                        height="28"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-                      </svg>
-                    ),
                   },
                   {
                     title: "Apresentações para profissionais do mercado",
                     desc: "Defesa de teses e entregas avaliadas por especialistas do setor.",
-                    icon: (
-                      <svg
-                        width="28"
-                        height="28"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M2 3h20" />
-                        <path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" />
-                        <path d="m7 21 5-5 5 5" />
-                      </svg>
-                    ),
                   },
                   {
                     title: "Visitas institucionais",
                     desc: "Imersões presenciais em bancos e gestoras.",
-                    icon: (
-                      <svg
-                        width="28"
-                        height="28"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
-                        <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
-                        <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
-                        <path d="M10 6h4" />
-                        <path d="M10 10h4" />
-                        <path d="M10 14h4" />
-                        <path d="M10 18h4" />
-                      </svg>
-                    ),
                   },
-                ].map((block) => (
-                  <div
-                    key={block.title}
-                    className="group bg-white hover:bg-[#0a0a0b] p-8 md:p-10 flex flex-col justify-center min-h-[230px] transition-colors duration-300"
+                ].map((item) => (
+                  <li
+                    key={item.title}
+                    className="py-7 md:py-8 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-8 items-baseline"
                   >
-                    <div className="text-[#0a0a0b]/55 group-hover:text-[#f5f4f0]/80 transition-colors">
-                      {block.icon}
-                    </div>
-                    <div className="mt-5">
-                      <h3 className="font-serif-editorial text-[24px] leading-[1.18] text-[#0a0a0b] group-hover:text-[#f5f4f0] transition-colors">
-                        {block.title}
-                      </h3>
-                      <p className="mt-3 text-[14px] leading-[1.6] text-[#0a0a0b]/65 group-hover:text-[#f5f4f0]/72 transition-colors">
-                        {block.desc}
-                      </p>
-                    </div>
-                  </div>
+                    <h3 className="sm:col-span-5 font-serif-editorial font-normal text-[22px] md:text-[24px] leading-[1.2] tracking-[-0.01em] text-[#0a0a0b]">
+                      {item.title}
+                    </h3>
+                    <p className="sm:col-span-7 text-[14px] leading-[1.65] text-[#0a0a0b]/68">
+                      {item.desc}
+                    </p>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </Reveal>
         </section>

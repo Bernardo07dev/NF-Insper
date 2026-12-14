@@ -267,16 +267,6 @@ export function BoardSection() {
               Diretoria atual
             </h2>
           </div>
-
-          <a
-            href="https://www.linkedin.com/company/nucleo-de-financas-insper/people/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="cursor-pointer inline-flex items-center gap-2 text-[13px] font-medium text-[#0a0a0b] border-b border-[#0a0a0b] pb-1.5 hover:opacity-65 transition-opacity self-start md:self-auto"
-          >
-            Ver membros no LinkedIn
-            <span aria-hidden="true">↗</span>
-          </a>
         </div>
 
         {/* Collapsible Org Tree */}
