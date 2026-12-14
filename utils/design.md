@@ -181,37 +181,29 @@ Diretrizes de estilo visual e UI/UX para experiências distintas, sem cara de te
 
 ---
 
-## 4. Direção escolhida e opções de tipografia
+## 4. Direção definida
 
-Esta rodada orienta a aplicação das referências da seção 2. As fontes continuam em avaliação.
+Esta seção consolida as decisões aprovadas para orientar o desenvolvimento do site.
 
 - **Produto:** site institucional para alunos conhecerem o Núcleo, seus projetos e suas publicações.
 - **Caráter:** sóbrio, preciso e editorial. J.P. Morgan e Lazard orientam a composição.
 - **Universo:** a capa preta e o papel branco da Carta do Gestor, com a presença material de uma escultura.
-- **Momento principal:** opção A, touro escultural em 3D, em metal escuro com luz lateral discreta revelando o volume. Preservar uma área calma para o título. A escultura não substitui o logo.
-- **Assinatura proposta:** o filete fino do cabeçalho da carta, usado para separar título e metadados, sem grade permanente ao fundo.
+- **Momento principal:** touro escultural em 3D, em metal escuro com luz lateral discreta revelando o volume (execução recomendada: render estático em alta resolução, preservando área calma para o título). A escultura não substitui o logo.
+- **Assinatura gráfica (fechada):** o filete fino do cabeçalho da Carta do Gestor, usado com parcimônia para separar título e metadados, sem grade permanente ao fundo.
+- **Uso contido de linhas de divisão:** não abusar de filetes horizontais ou verticais entre itens, listas ou seções. Quando houver alternância de superfície (claro/escuro) ou espaçamento generoso, dispensar bordas e linhas divisórias repetitivas.
 
 ### Composição e cor
 
-Base híbrida com predominância escura. Preto e branco conduzem a página; poucos cinzas neutros distinguem planos e texto secundário. Reservar o branco para trechos de leitura. Se houver cor, usar apenas tons escuros discretos, sem acento saturado. Preservar contraste de leitura.
+Base híbrida com predominância escura e forte caráter monocromático. Preto e branco conduzem a página; poucos cinzas neutros distinguem planos e texto secundário, reservando o branco/off-white para trechos de leitura. Outras cores podem entrar de forma contida e pontual (ex.: um acento escuro discreto para estados ativos ou CTAs), preservando o contraste e a sobriedade.
 
 Usar margens generosas, títulos alinhados à esquerda e colunas assimétricas. Alternar declarações curtas e imagens com trechos de leitura, como no J.P. Morgan. Do Lazard, trazer o contraste de escala entre a manchete e o texto de apoio. Evitar que a interface pareça um painel de dados ou uma sequência de cards.
 
-### Alternativas de abertura preservadas, não escolhidas
+### Tipografia (fechada)
 
-- B. Touro em traço fino, como na capa do Prospecta FIM.
-- C. Superfície abstrata monocromática inspirada na geometria da marca.
-- D. Fotografia institucional em preto e branco do campus, dos membros ou de São Paulo.
-- E. Símbolo geométrico original do NF como objeto tridimensional.
+- **Títulos e editorial:** **Cormorant Garamond** — usada com abrangência no hero, títulos de seção e declarações editoriais.
+- **Texto e interface:** **Manrope** — usada no corpo de texto, navegação, metadados e dados.
+- O lettering do logo original do NF não é alterado.
 
-### Tipografia em avaliação
+### Interação
 
-Comparar em [amostras de tipografia](fontes.html) sem alterar o lettering do logo. As serifas nos títulos são uma hipótese de teste; nem o par nem a abrangência do uso da serifa estão fechados.
-
-| Opção | Títulos | Texto e interface | O que observar |
-|---|---|---|---|
-| 1 | Cormorant Garamond | Manrope | Traços delicados, contraste com uma sans geométrica |
-| 2 | Instrument Serif | Geist | Manchetes estreitas, próximas do efeito da Lazard |
-| 3 | Libre Caslon Display | IBM Plex Sans | Formas clássicas e texto técnico, na linha do J.P. Morgan |
-| 4 | Newsreader | DM Sans | Leitura de títulos longos e de conteúdo editorial |
-| 5 | Bodoni Moda | Plus Jakarta Sans | Contraste acentuado entre hastes e traços finos |
+- **Cursor:** sempre usar `cursor-pointer` em botões, links e qualquer elemento clicável.

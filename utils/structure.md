@@ -1,4 +1,6 @@
-# Structure: primeira versão do site do Núcleo de Finanças Insper
+# Structure: primeira versão do site do Núcleo de Finanças Insper — FINALIZADA
+
+> **Status:** Primeira versão finalizada com 4 páginas (`/`, `/sobre`, `/areas`, `/prospecta`). As páginas `/parceiros`, `/processo-seletivo` e `/contato` foram removidas do escopo desta versão (suas informações permanecem na Home e no rodapé).
 
 Este arquivo define **o que existe no site**: páginas, seções em ordem e o conteúdo de cada uma.
 - **De onde vem o conteúdo:** `utils/sources.md`. Os códigos entre colchetes, como [A4], apontam para a seção de lá.
@@ -9,7 +11,7 @@ Este arquivo define **o que existe no site**: páginas, seções em ordem e o co
 1. **Só entra o que está no LinkedIn** (a página do NF e os posts sobre o NF). Se não está lá, não entra. Não criar seções vazias nem textos genéricos para preencher espaço.
 2. **Em caso de conflito, vale o "Sobre" do LinkedIn.** Por isso **Quant é uma área ativa**.
 3. **Prospecta FIM:** sempre com a indicação de fundo fictício e educacional.
-4. **Sem dados pessoais** de membros: nada de telefone ou e-mail pessoal, e nenhum nome de membro no MVP.
+4. **Sem dados pessoais privados** de membros: nada de telefone ou e-mail pessoal. Para a seção de **Diretoria / Membros e Ex-membros**, usar apenas nome, cargo/gestão e link público do LinkedIn.
 5. **Textos:** podem ser reescritos para a web, mas sem acrescentar fatos. Citações literais ficam entre aspas.
 
 ---
@@ -18,15 +20,12 @@ Este arquivo define **o que existe no site**: páginas, seções em ordem e o co
 
 ```
 /                     Início
-/sobre                Sobre (quem somos, missão, linha do tempo, como funciona)
+/sobre                Sobre (quem somos, missão, linha do tempo, como funciona, rotina)
 /areas                Áreas (Equity Research · M&A · Private Equity · Asset Management · Quant)
 /prospecta            Prospecta FIM (o fundo + arquivo de Cartas da Gestão)
-/parceiros            Parceiros e instituições
-/processo-seletivo    Processo Seletivo
-/contato              Contato e redes
 ```
 
-- **Menu:** Sobre · Áreas · Prospecta FIM · Parceiros · Processo Seletivo · Contato. À direita, o botão de destaque **"Processo Seletivo"**.
+- **Menu:** Home · Sobre · Áreas · Prospecta FIM. À direita, o botão de destaque **"Processo Seletivo"** (`/#ps`).
 - **Rodapé, presente em todas as páginas:**
   - logo e nome "Núcleo de Finanças Insper";
   - "Organização estudantil · Perfil não gerenciado pelo Insper" [A1];
@@ -61,6 +60,7 @@ Este arquivo define **o que existe no site**: páginas, seções em ordem e o co
 | 3 | **Linha do tempo** | 2016 Fundação → 2019 Fundo Prospecta e cartas mensais → 2020 "100,09% desde 2019" (valores teóricos) → 2021 núcleo quantitativo (HFT, arbitragem estatística) → 2023 visitas a Bradesco BBI e BNP Paribas, 11 empresas analisadas no semestre → 2024 Market Makers e painel com Luis Stuhlberger → 2025 criação do Prospecta FIM, primeiro projeto de M&A, palestra de Roberto Sallouti → 2026 primeira Carta Mensal do Prospecta FIM, frente de Private Equity, 10 anos de liga | [A3] |
 | 4 | **Como funciona** | A entrada é pelo **programa de Trainee**. A trilha é Trainee → Analista → Mentor/Head → Diretoria, com mandatos semestrais. Ao fim do semestre há premiações internas ("Melhor Projeto de Trainees", "Melhor célula de Asset Management") | [A8] [A9] |
 | 5 | **Rotina do semestre** | Capacitações técnicas, apresentações para profissionais do mercado, visitas institucionais e entregas de projeto | [A2] |
+| 6 | **Diretoria e Ex-membros (Alumni)** | Grade com **Diretoria atual** (Presidente, Diretores e Heads por área) e **Ex-membros / Alumni** em destaque, exibindo nome, cargo/gestão e link para o LinkedIn público. *(Preencher com os perfis públicos da aba "Pessoas" do LinkedIn do NF)* | LinkedIn (Pessoas) |
 
 ---
 
@@ -114,38 +114,7 @@ Este arquivo define **o que existe no site**: páginas, seções em ordem e o co
 
 ---
 
-## 6. Parceiros (`/parceiros`)
-
-| # | Seção | Conteúdo | Fonte |
-|---|---|---|---|
-| 1 | **Intro** | "Nossos parceiros nos acompanham ao longo do semestre por meio de capacitações, mentorias, palestras e visitas." | [A2] |
-| 2 | **Parceiros em destaque** | Cards com logo: J.P. Morgan · Bradesco BBI · XP Inc · BNP Paribas · MMZR Family Office. Bradesco BBI e BNP Paribas trazem a linha "Visita ao escritório em 2023" | [A7] [A6] |
-| 3 | **Também estiveram com o NF** | Grade com logo ou nome e a atividade: Verde Asset (painel) · BTG Pactual (palestra) · Galápagos Capital (visita) · Turim (visita) · Trígono Capital (capacitação) · Nomad (evento) · Market Makers (podcast) · MAGMA Fusões e Aquisições (mentoria de M&A) · Bradesco Asset Management (mentoria de Asset) · Alaska | [A6] [A7] |
-| 4 | **Seja parceiro** | Uma linha de convite e o e-mail da liga | [A10] |
-
----
-
-## 7. Processo Seletivo (`/processo-seletivo`)
-
-| # | Seção | Conteúdo | Fonte |
-|---|---|---|---|
-| 1 | **Status** | Faixa com o PS atual. Por enquanto: "PS 2026.2: inscrições até 16/08 às 23:59". Fora do período: "Os processos seletivos acontecem a cada semestre, em fevereiro e agosto. Acompanhe nossas redes." | [A9] |
-| 2 | **Por que entrar** | Texto do PS 2026.2: aprofundar conhecimentos em mercado financeiro, desenvolver projetos com instituições de referência e fazer parte de uma das ligas mais tradicionais do Insper | [A2] |
-| 3 | **O que você vai viver** | Capacitações técnicas · apresentações para profissionais do mercado · visitas institucionais · projetos em Corporate Finance e Asset Management | [A2] |
-| 4 | **Como funciona** | Entrada como Trainee, em projeto de Equity Research ou Asset Management. Depois, a trilha Trainee → Analista → Head | [A8] [A9] |
-| 5 | **CTA** | "Inscreva-se", com link para o Linktree ("link da bio"), e um link para o Instagram | [A9] [A10] |
-
----
-
-## 8. Contato (`/contato`)
-
-- Cards: **LinkedIn** · **Instagram** · **Linktree** · **E-mail** (nucleoprospectainsper@gmail.com) [A10].
-- Endereço: Insper, Rua Quatá, 300, São Paulo [A1].
-- Sem formulário, porque o site não tem backend.
-
----
-
-## 9. Dados do site
+## 6. Dados do site
 
 O conteúdo que muda fica em arquivos de dados, separado dos componentes, para a liga atualizar sem mexer no layout:
 

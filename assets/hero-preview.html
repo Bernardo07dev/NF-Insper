@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preview Hero Editorial — Núcleo de Finanças Insper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Manrope:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #0a0a0b;
+      --surface: #121214;
+      --text-primary: #f5f4f0;
+      --text-secondary: rgba(245, 244, 240, 0.72);
+      --text-muted: rgba(245, 244, 240, 0.44);
+      --hairline: rgba(245, 244, 240, 0.12);
+      --hairline-strong: rgba(245, 244, 240, 0.24);
+      --accent: #1e3a4c;
+      --accent-hover: #274a60;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    /* Navigation — quiet, editorial hairline */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      background: linear-gradient(to bottom, rgba(10, 10, 11, 0.92), rgba(10, 10, 11, 0));
+      backdrop-filter: blur(4px);
+    }
+
+    .nav-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 24px;
+      background: var(--hairline-strong);
+    }
+
+    .brand-name {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.1;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-name span {
+      display: block;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 400;
+      transition: color 180ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-cta {
+      display: none;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border: 1px solid var(--hairline-strong);
+      border-radius: 2px;
+      transition: background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .nav-cta:hover {
+      background-color: rgba(245, 244, 240, 0.08);
+      border-color: var(--text-primary);
+    }
+
+    /* Hero — full viewport editorial composition */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    /* Static 3D render layer bleeding from the right */
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .hero-media picture,
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 72% 45%;
+      display: block;
+    }
+
+    /* Soft editorial masks to blend the render seamlessly into #0A0A0B */
+    .hero-media::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(
+          90deg,
+          #0a0a0b 0%,
+          #0a0a0b 28%,
+          rgba(10, 10, 11, 0.88) 46%,
+          rgba(10, 10, 11, 0.25) 68%,
+          rgba(10, 10, 11, 0.15) 100%
+        ),
+        linear-gradient(
+          180deg,
+          rgba(10, 10, 11, 0.65) 0%,
+          rgba(10, 10, 11, 0) 24%,
+          rgba(10, 10, 11, 0) 70%,
+          #0a0a0b 100%
+        );
+    }
+
+    .hero-container {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 136px 24px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100svh;
+    }
+
+    /* Signature hairline bar (Carta do Gestor language) */
+    .hero-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      max-width: 560px;
+    }
+
+    .hero-content {
+      max-width: 600px;
+      margin-top: auto;
+      padding-top: 48px;
+    }
+
+    .hero-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 300;
+      font-size: clamp(44px, 6.4vw, 84px);
+      line-height: 1.02;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      margin-top: 24px;
+    }
+
+    .hero-subtitle {
+      margin-top: 24px;
+      max-width: 460px;
+      font-size: 16px;
+      line-height: 1.65;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .hero-actions {
+      margin-top: 36px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      background-color: var(--text-primary);
+      color: var(--bg);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 13px 24px;
+      border-radius: 2px;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #e2e0da;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 400;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--hairline-strong);
+      transition: border-color 180ms ease, color 180ms ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-primary);
+    }
+
+    /* Bottom editorial strip */
+    .hero-footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .hero-areas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .hero-areas span {
+      color: var(--text-secondary);
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 767px) {
+      .hero-media img {
+        object-position: 78% 28%;
+        opacity: 0.72;
+      }
+
+      .hero-media::before {
+        background:
+          linear-gradient(
+            180deg,
+            rgba(10, 10, 11, 0.55) 0%,
+            rgba(10, 10, 11, 0.25) 35%,
+            rgba(10, 10, 11, 0.92) 62%,
+            #0a0a0b 82%
+          );
+      }
+
+      .hero-container {
+        padding: 104px 20px 32px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .nav-inner {
+        padding: 20px 48px;
+      }
+
+      .nav-links,
+      .nav-cta {
+        display: flex;
+      }
+
+      .hero-container {
+        padding: 144px 48px 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M4 6c2 4 5 6 8 6s6-2 8-6" />
+            <path d="M7 11l5 9 5-9" />
+          </svg>
+        </div>
+        <div class="brand-divider" aria-hidden="true"></div>
+        <div class="brand-name">
+          Núcleo de Finanças
+          <span>Insper</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#">Sobre</a></li>
+        <li><a href="#">Áreas</a></li>
+        <li><a href="#">Prospecta FIM</a></li>
+        <li><a href="#">Parceiros</a></li>
+        <li><a href="#">Contato</a></li>
+      </ul>
+
+      <a href="#" class="nav-cta">Processo Seletivo</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-media">
+        <picture>
+          <img
+            src="./hero-touro-v2-escultura.jpg"
+            alt="Escultura em metal escuro do touro do Núcleo de Finanças Insper"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
+      </div>
+
+      <div class="hero-container">
+        <div class="hero-content">
+          <div class="hero-meta-bar">
+            <span>Organização Estudantil · São Paulo</span>
+            <span>Desde 2016</span>
+          </div>
+
+          <h1 class="hero-title">
+            Núcleo de Finanças Insper
+          </h1>
+
+          <p class="hero-subtitle">
+            Liga do Insper que aproxima seus membros à realidade do mercado financeiro por meio de projetos práticos, capacitações e publicações.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#" class="btn-primary">
+              Processo Seletivo
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#" class="btn-secondary">
+              Última Carta da Gestão
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-footer">
+          <div class="hero-areas">
+            <span>Equity Research</span>
+            <span>M&amp;A e Private Equity</span>
+            <span>Asset Management</span>
+            <span>Quant</span>
+          </div>
+          <span>Prospecta FIM · Fundo fictício e educacional</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
