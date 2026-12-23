@@ -45,20 +45,27 @@ export function SiteHeader() {
       }`}
     >
       <div className="max-w-[1360px] mx-auto px-6 md:px-12 py-5 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-3.5">
+        <Link href="/" className="flex items-center gap-3.5 cursor-pointer">
           <img
             src={isLight ? "/logo-nf-black.svg" : "/logo-nf-white.svg"}
             alt="Logo Núcleo de Finanças Insper"
-            className="h-7 w-auto"
+            className="h-8 w-auto"
           />
           <span
-            className={`w-px h-6 transition-colors ${
-              isLight ? "bg-[#0a0a0b]/25" : "bg-[#f5f4f0]/25"
+            className={`w-px h-7 transition-colors ${
+              isLight ? "bg-[#0a0a0b]/30" : "bg-[#f5f4f0]/30"
             }`}
             aria-hidden="true"
           />
-          <span className="font-serif-editorial text-[16px] leading-none tracking-[0.01em]">
-            Insper
+          <span className="flex flex-col leading-[1.12] tracking-[0.01em]">
+            <span className="text-[15px] font-medium">Núcleo de Finanças</span>
+            <span
+              className={`text-[13px] font-normal ${
+                isLight ? "text-[#0a0a0b]/75" : "text-[#f5f4f0]/80"
+              }`}
+            >
+              Insper
+            </span>
           </span>
         </Link>
 
